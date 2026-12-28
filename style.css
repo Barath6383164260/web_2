@@ -1,0 +1,148 @@
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #f5f7fb;
+    --text: #172033;
+    --card: white;
+    --primary: #4f46e5;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 6%;
+    background: var(--card);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    color: var(--primary);
+    margin: 0;
+}
+
+.links {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.links a {
+    color: var(--text);
+    text-decoration: none;
+}
+
+.links a:hover {
+    color: var(--primary);
+}
+
+.hero {
+    text-align: center;
+    padding: 110px 20px;
+    background: linear-gradient(135deg, #312e81, #2563eb);
+    color: white;
+}
+
+.hero h1 {
+    font-size: clamp(36px, 6vw, 72px);
+    margin: 20px 0;
+}
+
+.tag {
+    letter-spacing: 3px;
+    font-size: 14px;
+}
+
+.btn, button {
+    display: inline-block;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.btn {
+    margin-top: 20px;
+    background: white;
+    color: #312e81;
+    text-decoration: none;
+}
+
+section:not(.hero) {
+    padding: 55px 6%;
+    text-align: center;
+    scroll-margin-top: 80px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: var(--card);
+    padding: 30px 20px;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px #00000012;
+    transition: transform 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+}
+
+.dark {
+    --bg: #111827;
+    --text: #f3f4f6;
+    --card: #1f2937;
+    --primary: #a5b4fc;
+}
+
+footer {
+    background: #172033;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+#menuBtn {
+    display: none;
+}
+
+@media (max-width: 700px) {
+    #menuBtn {
+        display: block;
+    }
+
+    .links {
+        display: none;
+        position: absolute;
+        top: 60px;
+        left: 0;
+        right: 0;
+        background: var(--card);
+        padding: 20px;
+        flex-direction: column;
+    }
+
+    .links.open {
+        display: flex;
+    }
+}
